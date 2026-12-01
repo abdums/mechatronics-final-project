@@ -7,7 +7,7 @@ An Arduino Uno project that uses an HC-SR04 ultrasonic distance sensor to contro
 ## Files
 
 - `index.html` — project website
-- `assets/` — photos, block diagram, and integration demonstration
+- `assets/` — photos, block diagram and integration demonstration
 - `firmware/smart_gate.ino` — Arduino control sketch
 
 ## Progress — November 23, 2026

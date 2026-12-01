@@ -41,7 +41,7 @@ code{font-family:Consolas,'Courier New',monospace;background:#edf1f3;padding:1px
 <p class="lead">For my Mechatronics final project, I built a miniature automatic parking gate that detects an approaching object and lifts a barrier arm without someone pressing a button.</p>
 <p>The HC-SR04 ultrasonic sensor measures distance. An Arduino Uno reads the measurement and tells an SG90 servo to move the barrier arm. A red LED indicates that the gate is closed, while a green LED indicates that the gate has been commanded to open.</p>
 <p>The gate opens when an object gets within approximately <strong>15 cm</strong>. After the object moves beyond <strong>20 cm</strong>, the controller waits approximately <strong>two seconds</strong> before closing it. Using slightly different distances for opening and clearing reduces unnecessary switching near the threshold.</p>
-<p>I also added a separate regulated 5V power supply for the servo. The Arduino is connected to my computer by USB and runs the sensor, logic, and LEDs, while a 9V battery feeding an ELEGOO breadboard module supplies the servo. Both systems share a common ground.</p>
+<p>I also added a separate regulated 5V power supply for the servo. The Arduino is connected to my computer by USB and runs the sensor, logic and LEDs, while a 9V battery feeding an ELEGOO breadboard module supplies the servo. Both systems share a common ground.</p>
 <figure><img class="photo main-photo" src="assets/Complete_Setup.webp" alt="Finished prototype with Arduino, breadboard, gate arm, sensor, indicator LEDs and separate battery supply" loading="lazy"><figcaption>The completed automatic gate. This image shows the closed barrier arm and red indicator.</figcaption></figure>
 <p class="muted small">Project status: Complete as of Check-in #2 (November 30, 2026). This is a classroom demonstrator, not a safety-rated automatic gate.</p>
 </section>
@@ -75,35 +75,35 @@ code{font-family:Consolas,'Courier New',monospace;background:#edf1f3;padding:1px
 <tr><td>Red LED</td><td>Arduino D6 via 220 &Omega; resistor; cathode to GND</td><td>Closed indicator</td></tr>
 <tr><td>Green LED</td><td>Arduino D7 via 220 &Omega; resistor; cathode to GND</td><td>Open indicator</td></tr>
 </tbody></table>
-<div class="note"><strong>Why use two power sources?</strong> The servo's motor current comes from the external regulated 5V supply, not from Arduino D9. The Arduino and ELEGOO module need a shared ground for the control signal, but their positive 5V lines are not connected together. I checked the regulator's output with a multimeter during assembly.</div>
+<div class="note"><strong>Why use two power sources?</strong> The servo's motor current comes from the external regulated 5V supply, not from Arduino D9. The Arduino and ELEGOO module need a shared ground for the control signal but their positive 5V lines are not connected together. I checked the regulator's output with a multimeter during assembly.</div>
 <h3>Photographs of the assembly</h3>
 <div class="media-grid">
-<figure><img loading="lazy" src="assets/Circuit_connection_closeup.webp" alt="Close-up of breadboard, red and green LEDs, ultrasonic module and servo wiring"><figcaption>Close-up of the electronics, LEDs, and wiring.</figcaption></figure>
+<figure><img loading="lazy" src="assets/Circuit_connection_closeup.webp" alt="Close-up of breadboard, red and green LEDs, ultrasonic module and servo wiring"><figcaption>Close-up of the electronics, LEDs and wiring.</figcaption></figure>
 <figure><img loading="lazy" src="assets/Servo_Separate_power_delivery.webp" alt="Separate 9V battery powering ELEGOO regulator connected to SG90 servo"><figcaption>The separate battery and ELEGOO regulated 5V servo supply.</figcaption></figure>
 <figure><img loading="lazy" src="assets/servo_motor.webp" alt="SG90 micro servo with servo horn before lightweight gate arm was installed"><figcaption>The SG90 servo and horn used to rotate the gate arm.</figcaption></figure>
 <figure><img loading="lazy" src="assets/Complete_Setup.webp" alt="Completed project wiring with USB-powered Arduino and external servo supply"><figcaption>Overall layout of the completed prototype.</figcaption></figure>
 </div>
-<p><strong>Main parts:</strong> Arduino Uno, HC-SR04 ultrasonic sensor, SG90 micro servo, two LEDs, two 220 &Omega; resistors, breadboard, jumper wires, ELEGOO breadboard power module, 9V battery, USB cable, and a lightweight gate arm.</p>
+<p><strong>Main parts:</strong> Arduino Uno, HC-SR04 ultrasonic sensor, SG90 micro servo, two LEDs, two 220 &Omega; resistors, breadboard, jumper wires, ELEGOO breadboard power module, 9V battery, USB cable and a lightweight gate arm.</p>
 </section>
 
 <section id="code"><h2>Arduino Code</h2>
-<p>The program checks the ultrasonic distance, moves the servo when an object is detected, changes the two LEDs based on the commanded gate state, and waits for the path to clear before closing. There is a small gap between the opening and closing distances to avoid unnecessary changes when the object is near the threshold.</p>
+<p>The program checks the ultrasonic distance, moves the servo when an object is detected, changes the two LEDs based on the commanded gate state and waits for the path to clear before closing. There is a small gap between the opening and closing distances to avoid unnecessary changes when the object is near the threshold.</p>
 <div class="resource"><a href="firmware/smart_gate.ino" download>Download the documented Arduino sketch (.ino)</a><p class="small muted">The servo's open and closed angles depend on the arm's actual mounting. The angle constants in the documented sketch should be checked against the program used for the final demonstration before re-uploading it to the Arduino.</p></div>
 </section>
 
 <section id="reflection"><h2>Reflection and Future Improvements</h2>
-<p>I started by testing the ultrasonic sensor and servo separately. Getting them to work together came fairly quickly, but turning that first circuit into a finished gate took more troubleshooting than I expected.</p>
-<p><strong>Adding the LEDs</strong> was one of the best changes. At first I only planned to open and close the arm, but adding red and green lights made it much easier to tell what the gate was supposed to be doing. I tested both LEDs independently before adding them to the main Arduino program.</p>
-<p><strong>The servo was my biggest challenge.</strong> At one stage the LEDs responded correctly to an approaching object, but the servo stopped moving and only made a faint clicking sound. That told me the sensor and the control logic were responding, but I still had to check the motor side of the system. I worked through the wiring, supply, and servo angles, and adjusted the motion so the arm opened in the direction I wanted. The first time the whole system finally operated as intended was a good moment.</p>
+<p>I started by testing the ultrasonic sensor and servo separately. Getting them to work together came fairly quickly but turning that first circuit into a finished gate took more troubleshooting than I expected.</p>
+<p><strong>Adding the LEDs</strong> was one of the best changes. At first I only planned to open and close the arm but adding red and green lights made it much easier to tell what the gate was supposed to be doing. I tested both LEDs independently before adding them to the main Arduino program.</p>
+<p><strong>The servo was my biggest challenge.</strong> At one stage the LEDs responded correctly to an approaching object but the servo stopped moving and only made a faint clicking sound. That told me the sensor and the control logic were responding but I still had to check the motor side of the system. I worked through the wiring, supply and servo angles and adjusted the motion so the arm opened in the direction I wanted. The first time the whole system finally operated as intended was a good moment.</p>
 <p><strong>Powering the servo separately</strong> added another challenge. The motor had worked when powered by the Arduino, so the external regulator was not essential to prove the first version. I wanted to make the setup more representative of an actual control system, where a motor's power is handled separately from its controller. Figuring out the module's connections and why the Arduino and servo supply needed a common ground was a useful lesson. I also got to use a multimeter to verify the regulated output.</p>
-<p>This project helped me understand how a sensor, controller, motor, visual indicators, and two power sources can work as one mechatronic system. Testing each part separately was especially important when I ran into problems.</p>
-<p><strong>Future improvements:</strong> build a permanent gate stand, use a more robust motor power source, filter noisy distance measurements, add a manual override, and include a separate obstruction sensor before attempting a more realistic model. The current project is only a tabletop demonstration.</p>
+<p>This project helped me understand how a sensor, controller, motor, visual indicators and two power sources can work as one mechatronic system. Testing each part separately was especially important when I ran into problems.</p>
+<p><strong>Future improvements:</strong> build a permanent gate stand, use a more robust motor power source, filter noisy distance measurements, add a manual override and include a separate obstruction sensor before attempting a more realistic model. The current project is only a tabletop demonstration.</p>
 </section>
 
 <section id="checkin1"><details><summary>Project Progress Check-in #1 — November 23</summary><div>
 <h3>Progress at the first checkpoint</h3>
 <p>I tested the SG90 with the Arduino Servo Sweep example and tested the HC-SR04 separately by watching distance measurements in the Serial Monitor. Once both components worked on their own, I combined them and recorded an integration test. At that stage the physical barrier arm was not yet attached.</p>
-<p>My original next steps were to mount the arm, test repeated opening and closing, and decide whether to add indicators. The main risks I identified were unreliable distance readings, servo power issues, and proper mechanical alignment.</p>
+<p>My original next steps were to mount the arm, test repeated opening and closing and decide whether to add indicators. The main risks I identified were unreliable distance readings, servo power issues and proper mechanical alignment.</p>
 <div class="media-grid">
 <figure><img loading="lazy" src="assets/ultrasonic-test-setup.jpg" alt="Initial ultrasonic sensor test wired to Arduino Uno"><figcaption>First check-in: ultrasonic sensor and Arduino test setup.</figcaption></figure>
 <figure><img loading="lazy" src="assets/ultrasonic-measure.jpg" alt="Serial Monitor showing ultrasonic distance readings"><figcaption>First check-in: confirming measured distance readings.</figcaption></figure>
@@ -115,14 +115,14 @@ code{font-family:Consolas,'Courier New',monospace;background:#edf1f3;padding:1px
 
 <section id="checkin2"><details open><summary>Project Progress Check-in #2 — November 30</summary><div>
 <h3>Progress and result</h3>
-<p>I finished the physical automatic gate ahead of the final submission. Since Check-in #1, I attached the barrier arm, added working red and green LED indicators, and built a separate regulated 5V supply for the servo motor. I now have a finished prototype that opens when an object approaches and closes after the path clears.</p>
+<p>I finished the physical automatic gate ahead of the final submission. Since Check-in #1, I attached the barrier arm, added working red and green LED indicators and built a separate regulated 5V supply for the servo motor. I now have a finished prototype that opens when an object approaches and closes after the path clears.</p>
 <p>I also completed a Tinkercad diagram, took photos of the completed build and recorded my <a href="#video">first successful run and final demonstration</a>.</p>
 <h3>Goals and changes</h3>
-<p>I met my goal of attaching the barrier arm and testing its automatic movement. I went further by including the LED indicators, which had been a stretch goal, and deciding to power the servo independently. The Arduino-powered version had already worked, but the separate motor supply added a useful real-world design element.</p>
+<p>I met my goal of attaching the barrier arm and testing its automatic movement. I went further by including the LED indicators, which had been a stretch goal and deciding to power the servo independently. The Arduino-powered version had already worked but the separate motor supply added a useful real-world design element.</p>
 <h3>Challenges and debugging</h3>
-<p>I ran into a problem where the servo did not move even though the red and green lights still responded. I could hear a faint clicking sound. I had to look at the wiring, motor power and position commands, then adjust the angles to make the arm open in the correct direction. I also needed to work out the connections for the ELEGOO regulator, verify its 5V output, and add a common ground between the external supply and Arduino.</p>
+<p>I ran into a problem where the servo did not move even though the red and green lights still responded. I could hear a faint clicking sound. I had to look at the wiring, motor power and position commands, then adjust the angles to make the arm open in the correct direction. I also needed to work out the connections for the ELEGOO regulator, verify its 5V output and add a common ground between the external supply and Arduino.</p>
 <h3>Final plan</h3>
-<p>With the physical prototype complete, my remaining work was documenting the circuit and code, organizing my photographs, and posting a clear final demonstration on this website. Rather than adding more features, I chose to focus on showing the completed project and explaining the challenges I worked through.</p>
+<p>With the physical prototype complete, my remaining work was documenting the circuit and code organizing my photographs and posting a clear final demonstration on this website. Rather than adding more features, I chose to focus on showing the completed project and explaining the challenges I worked through.</p>
 <p><strong>Check-in #2 outcome:</strong> Working gate completed; final website and demonstration documented.</p>
 </div></details></section>
 <footer>Smart Automatic Gate · Mechatronics I / Basic E · Fall 2026</footer>
